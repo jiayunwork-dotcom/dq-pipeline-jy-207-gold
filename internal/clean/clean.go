@@ -26,7 +26,7 @@ func Clean(t *parse.Table, rules []quality.Rule, rep quality.Report, opts Option
 		if opts.DropCritical && drop[i] {
 			continue
 		}
-		nrow := row
+		nrow := append([]string(nil), row...)
 		if opts.TrimWhitespace {
 			for j := range nrow {
 				nrow[j] = strings.TrimSpace(nrow[j])
